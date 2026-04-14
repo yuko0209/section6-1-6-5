@@ -18,8 +18,9 @@ model Inquiry {
 model Profile {
   id        Int     @id @default(autoincrement())
   name      String
+  title     String?   // ← これを追加！
   bio       String
-  imageUrl  String
+  imageUrl  String?
 }
 
 model Work {
