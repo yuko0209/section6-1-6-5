@@ -22,7 +22,7 @@ export default function LoginPage() {
 
       // 管理画面へ遷移
       window.location.href = "/admin";
-    } catch (e) {
+    } catch {
       setError("ログインに失敗しました。メールアドレスまたはパスワードを確認してください。");
     }
   };

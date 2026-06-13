@@ -1,37 +1,40 @@
 import Image from "next/image";
+import { prisma } from "@/lib/prisma";
 
 // 型定義
 type Achievement = {
   id: number;
   title: string;
-  createdAt: string;
+  createdAt: Date;
 };
 
 type Skill = {
   id: number;
   name: string;
-  createdAt: string;
+  createdAt: Date;
 };
 
 export default async function AboutSection() {
   // デフォルト値
-  let profile = {
-    name: "Yuko Takada",
-    bio: "プロフィール情報を取得できませんでした。",
-    imageUrl: "/profile.jpg",
-  };
+let profile: {
+  name: string;
+  title: string | null;
+  bio: string;
+  imageUrl: string | null;
+} = {
+  name: "Yuko Takada",
+  title: null,
+  bio: "プロフィール情報を取得できませんでした。",
+  imageUrl: "/profile.jpg",
+};
 
   let achievements: Achievement[] = [];
   let skills: Skill[] = [];
 
   // プロフィール取得
   try {
-    const res = await fetch("http://localhost:3001/profile", {
-      cache: "no-store",
-    });
-
-    if (res.ok) {
-      const data = await res.json();
+    const data = await prisma.profile.findFirst();
+    if (data) {
       profile = { ...profile, ...data };
     }
   } catch (error) {
@@ -40,20 +43,18 @@ export default async function AboutSection() {
 
   // Achievements取得
   try {
-    const res = await fetch("http://localhost:3000/api/achievements", {
-      cache: "no-store",
+    achievements = await prisma.achievement.findMany({
+      orderBy: { createdAt: "desc" },
     });
-    if (res.ok) achievements = await res.json();
   } catch (error) {
     console.error("Achievements fetch failed:", error);
   }
 
   // Skills取得
   try {
-    const res = await fetch("http://localhost:3000/api/skills", {
-      cache: "no-store",
+    skills = await prisma.skill.findMany({
+      orderBy: { createdAt: "desc" },
     });
-    if (res.ok) skills = await res.json();
   } catch (error) {
     console.error("Skills fetch failed:", error);
   }
@@ -61,14 +62,13 @@ export default async function AboutSection() {
   return (
     <section className="relative z-0 w-full max-w-7xl mx-auto px-6 py-24">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start relative z-30">
-        
         {/* 写真 */}
-        <div className="absolute -left-10 top-0 z-20">
+        <div className="absolute -left-10 top-0 z-20 max-w-md">
           <Image
-            src={profile.imageUrl}
+            src={profile.imageUrl ?? "/profile.jpg"}
             alt={profile.name}
-            width={600}
-            height={800}
+            width={300}
+            height={400}
             className="w-full h-auto object-cover"
           />
         </div>
@@ -83,13 +83,7 @@ export default async function AboutSection() {
               {profile.name}
             </h2>
 
-            <p className="text-4xl font-light text-rose-300">
-              {profile.name}
-            </p>
-
-            <p className="text-gray-600 leading-relaxed font-light text-lg mt-20">
-              Beauty Creator / Web Creator
-            </p>
+            <p className="text-4xl font-light text-rose-300">{profile.title}</p>
 
             <p className="text-gray-700 leading-relaxed font-light text-xl whitespace-pre-line">
               {profile.bio}
@@ -136,32 +130,33 @@ export default async function AboutSection() {
                   Skills
                 </h3>
 
-{skills.length === 0 ? (
-  <div className="text-gray-500">準備中…</div>
-) : (
-  <ul className="space-y-6">
-    {skills.map((s) => (
-      <li key={s.id}>
-        <ul className="list-disc pl-5 space-y-1">
-          {s.name
-            .split("\n")
-            .filter((line) => line.trim() !== "")
-            .map((line, index) => (
-              <li key={index} className="text-gray-700 leading-relaxed">
-                {line}
-              </li>
-            ))}
-        </ul>
-      </li>
-    ))}
-  </ul>
-)}
+                {skills.length === 0 ? (
+                  <div className="text-gray-500">準備中…</div>
+                ) : (
+                  <ul className="space-y-6">
+                    {skills.map((s) => (
+                      <li key={s.id}>
+                        <ul className="list-disc pl-5 space-y-1">
+                          {s.name
+                            .split("\n")
+                            .filter((line) => line.trim() !== "")
+                            .map((line, index) => (
+                              <li
+                                key={index}
+                                className="text-gray-700 leading-relaxed"
+                              >
+                                {line}
+                              </li>
+                            ))}
+                        </ul>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
-
           </div>
         </div>
-
       </div>
     </section>
   );
