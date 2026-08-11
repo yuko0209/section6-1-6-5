@@ -3,6 +3,9 @@
 /node_modules
 /build
 
+# prisma generate の出力（自動生成物なのでコミットしない）
+/generated
+
 # Logs
 logs
 *.log
