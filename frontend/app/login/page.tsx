@@ -1,6 +1,6 @@
 // app/login/page.tsx
 "use client";
-import { auth } from "@/lib/firebase/client";
+import { getFirebaseAuth } from "@/lib/firebase/client";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -11,7 +11,11 @@ export default function LoginPage() {
   const router = useRouter();
 
   const handleLogin = async () => {
-    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    const userCredential = await signInWithEmailAndPassword(
+      getFirebaseAuth(),
+      email,
+      password,
+    );
     const token = await userCredential.user.getIdToken();
     document.cookie = `token=${token}; path=/`;
     router.push("/admin");

@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
-import { initAdmin } from "@/lib/firebaseAdmin";
-import { getAuth } from "firebase-admin/auth";
+import { getAdminAuth } from "@/lib/firebase/admin";
 import { notFound } from "next/navigation";
 
 import ProfileForm from "./ProfileForm";
@@ -9,8 +8,6 @@ import SkillsForm from "./SkillsForm";
 import WorksForm from "./WorksForm";
 
 export default async function AdminPage() {
-  initAdmin();
-
   const cookieStore = await cookies();
   const token = cookieStore.get("token")?.value;
 
@@ -19,7 +16,7 @@ export default async function AdminPage() {
   }
 
   try {
-    await getAuth().verifyIdToken(token);
+    await getAdminAuth().verifyIdToken(token);
   } catch {
     notFound();
   }

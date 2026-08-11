@@ -1,20 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { setCookie } from "cookies-next";
-import { firebaseClientApp } from "@/lib/firebase/client";
+import { getFirebaseAuth } from "@/lib/firebase/client";
 
 export default function LoginPage() {
-  const auth = getAuth(firebaseClientApp);
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
   const handleLogin = async () => {
     try {
-      const user = await signInWithEmailAndPassword(auth, email, password);
+      const user = await signInWithEmailAndPassword(
+        getFirebaseAuth(),
+        email,
+        password,
+      );
       const token = await user.user.getIdToken();
 
       // Cookie に保存（サーバー側で認証チェックに使う）
