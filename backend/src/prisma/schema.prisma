@@ -2,6 +2,13 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// フロントエンド用。Turbopack は frontend/ の外を解決できないため、
+// frontend の中に Client を生成して frontend/lib/prisma.ts から読み込む。
+generator frontendClient {
+  provider = "prisma-client-js"
+  output   = "../../../frontend/lib/generated/prisma"
+}
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
