@@ -4,6 +4,12 @@ import Reveal from "./components/Reveal";
 import WorksSection from "./components/WorksSection";
 import { ArrowUpRight } from "./components/Icons";
 
+/**
+ * 本番ではビルド時に静的生成されるため、管理画面で更新しても
+ * 再デプロイするまで反映されない。60秒ごとに作り直して追従させる。
+ */
+export const revalidate = 60;
+
 export default function Home() {
   return (
     <>

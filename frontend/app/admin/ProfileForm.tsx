@@ -26,6 +26,7 @@ export default function ProfileForm() {
       setName(data.name || "");
       setTitle(data.title || "");
       setBio(data.bio || "");
+      setImageUrl(data.imageUrl || "");
     };
     fetchProfile();
   }, []);
@@ -33,7 +34,7 @@ export default function ProfileForm() {
   const handleSave = async () => {
     setLoading(true);
     setMessage("");
-    const res = await fetch("http://localhost:3001/profile", {
+    const res = await fetch("/api/profile", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, title, bio, imageUrl }),
