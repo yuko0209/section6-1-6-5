@@ -1,18 +1,32 @@
 import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
 
 export async function GET() {
-  const res = await fetch("http://localhost:3001/profile");
-  const data = await res.json();
-  return NextResponse.json(data);
+  const profile = await prisma.profile.findFirst();
+  return NextResponse.json(profile);
 }
 
 export async function PUT(req: Request) {
-  const body = await req.json();
-  const res = await fetch("http://localhost:3001/profile", {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+  const { name, title, bio, imageUrl } = await req.json();
+
+  const current = await prisma.profile.findFirst();
+  if (!current) {
+    return NextResponse.json(
+      { error: "プロフィールが見つかりません" },
+      { status: 404 },
+    );
+  }
+
+  const updated = await prisma.profile.update({
+    where: { id: current.id },
+    data: {
+      name,
+      title,
+      bio,
+      // 画像は選び直したときだけ更新する（空で送られてきても消さない）
+      ...(imageUrl ? { imageUrl } : {}),
+    },
   });
-  const data = await res.json();
-  return NextResponse.json(data);
+
+  return NextResponse.json(updated);
 }
