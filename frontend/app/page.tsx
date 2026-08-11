@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AboutSection from "./components/AboutSection";
 import Reveal from "./components/Reveal";
+import WorksSection from "./components/WorksSection";
 import { ArrowUpRight } from "./components/Icons";
 
 export default function Home() {
@@ -26,6 +27,8 @@ export default function Home() {
           <AboutSection />
         </div>
       </section>
+
+      <WorksSection />
 
       {/* Contact。上に大きな余白を取り、内側は密に詰めて緩急をつける。 */}
       <section className="bg-white pb-24 pt-8 sm:pb-32 lg:pb-40">
