@@ -1,35 +1,63 @@
-import AboutSection from "./components/AboutSection";
 import Link from "next/link";
+import AboutSection from "./components/AboutSection";
+import Reveal from "./components/Reveal";
+import WorksSection from "./components/WorksSection";
+import { ArrowUpRight } from "./components/Icons";
 
 export default function Home() {
   return (
-    <div className="flex w-full min-h-screen">
-
-      {/* 左側：CREATOR */}
-      <div className="w-1/6 bg-white flex justify-center relative">
-        <span className="absolute -top-5 text-gray-700 text-[180px] font-extrabold tracking-widest leading-[0.8] [writing-mode:vertical-rl] rotate-180 opacity-20">
+    <>
+      <section
+        id="about"
+        className="relative overflow-hidden bg-linear-to-b from-brand-50 to-white py-14 sm:py-20 lg:py-24"
+      >
+        {/*
+          背景装飾の縦組みテキスト。絶対配置なのでレイアウトの幅は奪わない。
+          読み上げ・選択の対象外にし、lg 未満では非表示。
+        */}
+        <span
+          aria-hidden="true"
+          className="decorative pointer-events-none absolute -top-6 left-0 hidden w-[15%] justify-center text-center text-[clamp(6rem,10vw,11rem)] font-extrabold leading-[0.8] tracking-widest text-neutral-400/25 [writing-mode:vertical-rl] lg:flex"
+        >
           CREATOR
         </span>
-      </div>
 
-      {/* 右側：メインコンテンツ */}
-      <div className="flex-1 bg-pink-50">
-        <AboutSection />
-
-        {/* 🔶 Contact ボタン */}
-        <div className="py-20 flex flex-col items-center mr-50">
-          <p className="text-gray-700 mb-4 text-lg">お問い合わせはこちら</p>
-
-          <Link href="/contact">
-            <button className="bg-rose-300 text-white py-3 px-10 rounded-md hover:bg-rose-400 transition">
-              Contact
-            </button>
-          </Link>
+        {/* 装飾と重ならないよう、lg 以上では左に 18% の余白を確保する */}
+        <div className="relative mx-auto w-full max-w-7xl px-6 lg:pl-[18%] lg:pr-10">
+          <AboutSection />
         </div>
+      </section>
 
-      </div>  {/* ← これが抜けてた！ */}
+      <WorksSection />
 
-    </div>
+      {/* Contact。上に大きな余白を取り、内側は密に詰めて緩急をつける。 */}
+      <section className="bg-white pb-24 pt-8 sm:pb-32 lg:pb-40">
+        <Reveal>
+          <div className="reveal-item mx-auto flex w-full max-w-7xl flex-col items-center px-6 text-center">
+            <p className="text-[0.7rem] font-medium uppercase tracking-[0.28em] text-brand-500">
+              Contact
+            </p>
+
+            <h2 className="mt-5 font-display text-[clamp(2rem,4vw,3rem)] font-light leading-tight tracking-[-0.01em] text-ink">
+              Get in touch
+            </h2>
+
+            <div className="mt-6 h-px w-10 bg-brand-300" />
+
+            <p className="mt-6 text-base leading-[1.9] text-ink-muted">
+              お仕事のご相談・ご質問はこちらからお願いいたします。
+            </p>
+
+            <Link
+              href="/contact"
+              className="group mt-9 inline-flex items-center gap-2 rounded-md bg-brand-600 px-10 py-3.5 text-white shadow-[0_10px_24px_-12px_rgba(191,58,104,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-[0_16px_32px_-12px_rgba(191,58,104,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+            >
+              お問い合わせフォームへ
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+    </>
   );
 }
-

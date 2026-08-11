@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 
 import ProfileForm from "./ProfileForm";
 import AchievementsForm from "./AchievementsForm";
-import SkillsForm from "./SkillsForm";   // ← 追加！
+import SkillsForm from "./SkillsForm";
+import WorksForm from "./WorksForm";
 
 export default async function AdminPage() {
   initAdmin();
@@ -26,12 +27,10 @@ export default async function AdminPage() {
   return (
     <div className="p-8">
       <h1 className="text-3xl font-bold mb-6">管理画面</h1>
-
       <ProfileForm />
       <AchievementsForm />
-      <SkillsForm />   {/* ← ここに追加！ */}
+      <SkillsForm />
+      <WorksForm />
     </div>
   );
 }
-
-

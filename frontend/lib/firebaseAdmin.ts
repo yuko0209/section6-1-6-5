@@ -1,4 +1,5 @@
 import { initializeApp, getApps, cert } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
 
 export function initAdmin() {
   if (!getApps().length) {
@@ -11,3 +12,8 @@ export function initAdmin() {
     });
   }
 }
+
+initAdmin();
+
+export const adminAuth = getAuth();
+

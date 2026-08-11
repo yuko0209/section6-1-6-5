@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# prisma generate の出力（backend で generate して作られる）
+/frontend/lib/generated/
+
 # production
 /build
 

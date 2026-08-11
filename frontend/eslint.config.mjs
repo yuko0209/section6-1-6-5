@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // prisma generate の出力。自動生成コードなので lint の対象外にする。
+    "lib/generated/**",
   ]),
 ]);
 

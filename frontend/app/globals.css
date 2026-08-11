@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* next/font で読み込んだフォントは inline で参照する */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/*
+ * ブランドカラー（ピンク系）をトークン化する。
+ * bg-brand-50 / text-brand-600 のように Tailwind のユーティリティとして使える。
+ * brand-600 以降は白文字を乗せても WCAG AA（4.5:1）を満たす濃さにしてある。
+ */
+@theme {
+  --color-brand-50: #fdf2f6;
+  --color-brand-100: #fbe6ee;
+  --color-brand-200: #f7cddc;
+  --color-brand-300: #f2a6c0;
+  --color-brand-400: #e87aa0;
+  --color-brand-500: #d75482;
+  --color-brand-600: #bf3a68; /* 白文字とのコントラスト 5.2:1 */
+  --color-brand-700: #a52f58; /* 白文字とのコントラスト 6.7:1 */
+
+  --color-ink: #1f2328;
+  --color-ink-muted: #5a6270; /* 白背景とのコントラスト 6.2:1 */
+}
+
+/*
+ * ライトモード固定。
+ * 各コンポーネントが明るい背景前提の文字色を持っているため、
+ * 端末のダーク設定に追従させると見出しが読めなくなる。
+ */
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: var(--color-ink);
+}
+
+/* 背景装飾用。読み上げ・選択の対象にしない */
+.decorative {
+  user-select: none;
+}
+
+/*
+ * スクロール連動のフェードアップ。
+ * Reveal コンポーネントが画面に入った時点で .is-visible を付与する。
+ * 子要素は --reveal-delay で少しずつ遅らせて出す。
+ */
+/* 隠すのは JS が動いている環境だけ。html.js は layout.tsx のインラインスクリプトが付ける。 */
+.js .reveal-item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.is-visible .reveal-item,
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ホバーで下線が左から引かれるリンク */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  padding-bottom: 2px;
+}
+
+.link-underline:hover,
+a:focus-visible > .link-underline {
+  background-size: 100% 1px;
+}
+
+/* 動きを減らす設定の端末では、アニメーションを一切行わない */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
